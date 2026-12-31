@@ -1,13 +1,35 @@
+use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
 
 fn main() {
-    println!("🧹 Running tidy-rs...");
+    let args: Vec<String> = env::args().skip(1).collect();
 
-    let entries = match fs::read_dir(".") {
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        println!("Usage: tidy-rs [DIRECTORY] [OPTIONS]");
+        println!("\nOptions:");
+        println!("  --dry-run    Preview changes without moving any files");
+        println!("  -h, --help   Show this help message");
+        return;
+    }
+
+    let dry_run = args.iter().any(|a| a == "--dry-run");
+    let target_dir = args
+        .iter()
+        .find(|a| !a.starts_with('-'))
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("."));
+
+    if dry_run {
+        println!("🔍 Running tidy-rs in DRY-RUN mode (no files will be moved)...");
+    } else {
+        println!("🧹 Running tidy-rs in {:?}...", target_dir);
+    }
+
+    let entries = match fs::read_dir(&target_dir) {
         Ok(entries) => entries,
         Err(e) => {
-            eprintln!("Failed to read directory: {}", e);
+            eprintln!("Failed to read directory {:?}: {}", target_dir, e);
             return;
         }
     };
@@ -32,7 +54,6 @@ fn main() {
             }
         }
 
-        // Convert extension to lowercase so .JPG and .jpg work the same way
         let ext = path
             .extension()
             .and_then(|e| e.to_str())
@@ -48,21 +69,30 @@ fn main() {
             _ => "Other",
         };
 
-        if let Err(e) = fs::create_dir_all(folder_name) {
-            eprintln!("Failed to create directory {}: {}", folder_name, e);
-            continue;
-        }
+        let category_dir = target_dir.join(folder_name);
 
-        // Generate a unique destination path to avoid overwriting existing files
-        if let Some(dest) = get_unique_path(Path::new(folder_name), &path) {
-            match fs::rename(&path, &dest) {
-                Ok(_) => println!("Moved: {:?} -> {:?}", path.file_name().unwrap(), dest),
-                Err(e) => eprintln!("Failed to move {:?}: {}", path.file_name().unwrap(), e),
+        if let Some(dest) = get_unique_path(&category_dir, &path) {
+            if dry_run {
+                println!(
+                    "[DRY-RUN] Would move: {:?} -> {:?}",
+                    path.file_name().unwrap(),
+                    dest
+                );
+            } else {
+                if let Err(e) = fs::create_dir_all(&category_dir) {
+                    eprintln!("Failed to create directory {:?}: {}", category_dir, e);
+                    continue;
+                }
+
+                match fs::rename(&path, &dest) {
+                    Ok(_) => println!("Moved: {:?} -> {:?}", path.file_name().unwrap(), dest),
+                    Err(e) => eprintln!("Failed to move {:?}: {}", path.file_name().unwrap(), e),
+                }
             }
         }
     }
 
-    println!("✅ Sorting complete!");
+    println!("✅ Done!");
 }
 
 /// Returns a non-conflicting path, adding _1, _2, etc. if the file already exists
