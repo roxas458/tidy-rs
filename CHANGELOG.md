@@ -13,6 +13,7 @@ All notable changes to tidy-rs are documented here.
 - Expanded file-type detection for fonts, ebooks, design assets, 3D assets, datasets, and disk images.
 - Collision-safe moves using no-overwrite hard links, with an exclusive-copy fallback.
 - Tests for preview safety, collisions, recursive behavior, hidden files, protected files, and symbolic links.
+- Corrected the Unix symlink test fixture so its target is genuinely outside the scanned directory.
 
 ### Changed
 - Reworked command-line help and terminal summaries.
