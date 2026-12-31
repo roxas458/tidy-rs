@@ -2,5 +2,17 @@
 name = "tidy-rs"
 version = "0.1.0"
 edition = "2021"
+description = "Fast and minimal CLI file organizer written in Rust"
+license = "MIT"
+repository = "https://github.com"
+keywords = ["cli", "file-organizer", "utility", "filesystem"]
+categories = ["command-line-utilities"]
 
 [dependencies]
+clap = { version = "4.5", features = ["derive"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "z"
