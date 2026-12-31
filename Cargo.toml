@@ -1,15 +1,21 @@
 [package]
 name = "tidy-rs"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "Fast and minimal CLI file organizer written in Rust"
+rust-version = "1.74"
+description = "A safe, fast, cross-platform command-line file organizer written in Rust"
 license = "MIT"
 repository = "https://github.com/roxas458/tidy-rs"
-keywords = ["cli", "file-organizer", "utility", "filesystem"]
-categories = ["command-line-utilities"]
+keywords = ["cli", "file-organizer", "filesystem", "utility", "rust"]
+categories = ["command-line-utilities", "filesystem"]
 
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+tempfile = "3.14"
 
 [profile.release]
 strip = true
