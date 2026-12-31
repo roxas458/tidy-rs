@@ -2,13 +2,13 @@ use std::fs;
 use std::path::Path;
 
 fn main() {
-    println!("🧹 Запускаю tidy-rs...");
+    println!("🧹 Running tidy-rs...");
 
-    // Читаем текущую папку
+    // Read the current directory
     let entries = match fs::read_dir(".") {
         Ok(entries) => entries,
         Err(e) => {
-            eprintln!("Ошибка чтения папки: {}", e);
+            eprintln!("Failed to read directory: {}", e);
             return;
         }
     };
@@ -16,7 +16,7 @@ fn main() {
     for entry in entries.flatten() {
         let path = entry.path();
 
-        // Пропускаем папки и системные файлы Rust/Git
+        // Skip directories and Rust/Git system files
         if path.is_dir() {
             continue;
         }
@@ -27,7 +27,7 @@ fn main() {
             }
         }
 
-        // Определяем папку назначения по расширению
+        // Determine target folder by file extension
         let folder_name = match path.extension().and_then(|ext| ext.to_str()) {
             Some("jpg") | Some("jpeg") | Some("png") | Some("gif") | Some("webp") => "Images",
             Some("pdf") | Some("doc") | Some("docx") | Some("txt") | Some("xlsx") => "Documents",
@@ -37,21 +37,21 @@ fn main() {
             _ => "Other",
         };
 
-        // Создаём папку, если её ещё нет
+        // Create target directory if it doesn't exist
         if let Err(e) = fs::create_dir_all(folder_name) {
-            eprintln!("Не удалось создать папку {}: {}", folder_name, e);
+            eprintln!("Failed to create directory {}: {}", folder_name, e);
             continue;
         }
 
-        // Перемещаем файл
+        // Move the file
         if let Some(file_name) = path.file_name() {
             let dest = Path::new(folder_name).join(file_name);
             match fs::rename(&path, &dest) {
-                Ok(_) => println!("Перемещён: {:?} -> {}/", file_name, folder_name),
-                Err(e) => eprintln!("Ошибка перемещения {:?}: {}", file_name, e),
+                Ok(_) => println!("Moved: {:?} -> {}/", file_name, folder_name),
+                Err(e) => eprintln!("Failed to move {:?}: {}", file_name, e),
             }
         }
     }
 
-    println!("✅ Сортировка завершена!");
+    println!("✅ Sorting complete!");
 }
