@@ -1,36 +1,51 @@
-# 🧹 tidy-rs
+# tidy-rs
 
-A fast and minimalist CLI utility written in **Rust** to automatically organize files into folders based on their extensions.
+[![CI & Release](https://github.com)](https://github.com)
+[![License: MIT](https://shields.io)](LICENSE)
 
-## ✨ Features
-- Scans the current or specified directory
-- Automatically sorts files into categories (`Images`, `Documents`, `Archives`, `Videos`, `Music`, `Installers`, `Other`)
-- Case-insensitive extension matching (`.JPG` and `.jpg` are treated the same)
-- Safe file renaming (`_1`, `_2`, etc.) to prevent overwriting duplicates
-- Supports `--dry-run` mode to preview changes safely
+A fast, zero-configuration CLI utility written in **Rust** to automatically organize files into categorized directories based on their extensions.
 
-## 🚀 Download & Usage
-1. Go to the **Actions** tab in this repository.
-2. Open the latest successful **Build Release** workflow run.
-3. Download the `tidy-rs-windows` archive under the **Artifacts** section.
-4. Extract `tidy-rs.exe` and run it directly or via terminal:
+## Features
 
+- **Smart Categorization:** Sorts files into `Images`, `Documents`, `Archives`, `Videos`, `Music`, `Installers`, `Code`, and `Other`.
+- **Safe by Default:** Never overwrites existing files (automatically appends `_1`, `_2`, etc.) and ignores system files, hidden dotfiles, and source code unless explicitly requested.
+- **Dry-Run Mode:** Preview file movements safely before modifying the filesystem.
+- **Cross-Platform:** Native binaries available for Windows, Linux, and macOS.
+
+## Installation
+
+### Pre-built Binaries
+Download the latest binary for your operating system from the [Releases](https://github.com) page.
+
+### Build from Source
 ```bash
-# Organize the current folder
-tidy-rs.exe
-
-# Organize a specific folder
-tidy-rs.exe "C:\Users\YourName\Downloads"
-
-# Preview changes without moving files
-tidy-rs.exe --dry-run
+cargo install --git https://github.com
 ```
 
-## 📝 Roadmap
-- [x] Repository setup and basic project structure
-- [x] File sorting by extension
-- [x] Command-line arguments (specify target directory, `--dry-run` mode)
-- [x] Safe file renaming to prevent overwriting duplicates
+## Usage
 
-## 📄 License
+```bash
+tidy-rs [OPTIONS] [DIRECTORY]
+```
+
+### Options
+- `-d, --dry-run` — Preview changes without moving any files
+- `-i, --include-code` — Include source code and configuration files in sorting
+- `-h, --help` — Print help information
+- `-V, --version` — Print version information
+
+### Examples
+```bash
+# Organize the current directory
+tidy-rs
+
+# Preview changes in the Downloads folder
+tidy-rs ~/Downloads --dry-run
+
+# Organize a folder including source code files
+tidy-rs ./messy-folder --include-code
+```
+
+## License
+
 This project is licensed under the [MIT License](LICENSE).
