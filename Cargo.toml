@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "Fast and minimal CLI file organizer written in Rust"
 license = "MIT"
-repository = "https://github.com"
+repository = "https://github.com/roxas458/tidy-rs"
 keywords = ["cli", "file-organizer", "utility", "filesystem"]
 categories = ["command-line-utilities"]
 
