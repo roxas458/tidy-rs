@@ -69,7 +69,7 @@ impl Category {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Default)]
 pub struct OrganizeOptions {
     /// Actually move files. When false, only build a preview.
     pub apply: bool,
@@ -81,18 +81,6 @@ pub struct OrganizeOptions {
     pub include_hidden: bool,
     /// Maximum child-directory depth. None means unlimited.
     pub max_depth: Option<usize>,
-}
-
-impl Default for OrganizeOptions {
-    fn default() -> Self {
-        Self {
-            apply: false,
-            recursive: false,
-            include_code: false,
-            include_hidden: false,
-            max_depth: None,
-        }
-    }
 }
 
 #[derive(Debug, Serialize)]
@@ -721,16 +709,20 @@ mod tests {
         use std::os::unix::fs::symlink;
 
         let temp = tempdir().unwrap();
-        let outside = temp.path().join("outside.txt");
+        let outside = tempdir().unwrap();
+        let outside_file = outside.path().join("outside.txt");
         let link = temp.path().join("linked.txt");
-        fs::write(&outside, b"outside").unwrap();
-        symlink(&outside, &link).unwrap();
+
+        // The link target must be outside the directory being organized.
+        fs::write(&outside_file, b"outside").unwrap();
+        symlink(&outside_file, &link).unwrap();
 
         let report = organize_directory(temp.path(), OrganizeOptions::default()).unwrap();
 
         assert_eq!(report.files_planned, 0);
         assert_eq!(report.files_skipped, 1);
         assert!(link.exists());
-        assert!(outside.exists());
+        assert!(outside_file.exists());
+        assert_eq!(fs::read(&outside_file).unwrap(), b"outside");
     }
 }
