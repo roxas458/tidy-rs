@@ -1,15 +1,23 @@
 # 🧹 tidy-rs
 
-Быстрая консольная утилита на **Rust** для автоматической сортировки файлов по папкам в зависимости от их расширения.
+A fast and minimalist CLI utility written in **Rust** to automatically organize files into folders based on their extensions.
 
-## ✨ Возможности
-- Сканирование выбранной директории
-- Распределение файлов по категориям (Изображения, Документы, Архивы, Видео)
+## ✨ Features
+- Scans the current directory
+- Automatically sorts files into categories (`Images`, `Documents`, `Archives`, `Videos`, `Music`, `Other`)
+- Skips system files and directories
 
-## 📝 Планы по развитию (Roadmap)
-- [x] Создание репозитория и базовой структуры
-- [ ] Логика сортировки по расширениям
-- [ ] Аргументы командной строки
+## 🚀 Download & Usage
+1. Go to the **Actions** tab in this repository.
+2. Open the latest successful **Build Release** workflow run.
+3. Download the `tidy-rs-windows` archive under the **Artifacts** section.
+4. Extract `tidy-rs.exe` into any folder you want to organize and run it.
 
-## 📄 Лицензия
-Проект распространяется под лицензией [MIT](LICENSE).
+## 📝 Roadmap
+- [x] Repository setup and basic project structure
+- [x] File sorting by extension
+- [ ] Command-line arguments (specify target directory, `--dry-run` mode)
+- [ ] Safe file renaming to prevent overwriting duplicates
+
+## 📄 License
+This project is licensed under the [MIT License](LICENSE).
