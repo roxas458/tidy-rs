@@ -17,7 +17,7 @@ A fast and minimalist CLI utility written in **Rust** to automatically organize 
 - [x] Repository setup and basic project structure
 - [x] File sorting by extension
 - [ ] Command-line arguments (specify target directory, `--dry-run` mode)
-- [ ] Safe file renaming to prevent overwriting duplicates
+- [x] Safe file renaming to prevent overwriting duplicates
 
 ## 📄 License
 This project is licensed under the [MIT License](LICENSE).
